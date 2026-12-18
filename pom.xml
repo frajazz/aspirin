@@ -4,7 +4,7 @@
 
     <groupId>org.masukomi</groupId>
     <artifactId>aspirin</artifactId>
-    <version>0.13.03</version>
+    <version>0.13.04</version>
     <packaging>jar</packaging>
     <name>Aspirin</name>
     <description>Aspirin is an embeddable send-only SMTP server.</description>
@@ -21,6 +21,22 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
+
+        <!-- Dependency versions -->
+        <jakarta.activation.version>2.1.4</jakarta.activation.version>
+        <dnsjava.version>3.7.1</dnsjava.version>
+        <commons-pool2.version>2.13.1</commons-pool2.version>
+        <jakarta.mail.version>2.0.5</jakarta.mail.version>
+        <slf4j.version>2.0.20</slf4j.version>
+        <junit.version>4.13.2</junit.version>
+        <mock-javamail.version>1.9</mock-javamail.version>
+
+        <!-- Plugin versions -->
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+        <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+        <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+        <maven-repository-plugin.version>2.4</maven-repository-plugin.version>
     </properties>
 
     <url>https://github.com/masukomi/aspirin</url>
@@ -41,7 +57,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <version>${maven-compiler-plugin.version}</version>
                 <configuration>
                     <target>17</target>
                     <source>17</source>
@@ -51,7 +67,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                 <version>3.1.2</version> 
+                <version>${maven-surefire-plugin.version}</version>
                 <configuration>
                     <forkMode>pertest</forkMode>
                     <argLine>-Dfile.encoding=UTF-8 -enableassertions</argLine>
@@ -66,7 +82,7 @@
             <plugin>
             	<groupId>org.apache.maven.plugins</groupId>
             	<artifactId>maven-source-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>${maven-source-plugin.version}</version>
             	<executions>
             		<execution>
             			<id>attach-sources</id>
@@ -79,7 +95,7 @@
             <plugin>
             	<groupId>org.apache.maven.plugins</groupId>
             	<artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.6.3</version>
+                <version>${maven-javadoc-plugin.version}</version>
             	<configuration>
             		<!--<charset>utf-8</charset>-->
             		<show>private</show>
@@ -98,7 +114,7 @@
             <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-repository-plugin</artifactId>
-                    <version>2.4</version>
+                    <version>${maven-repository-plugin.version}</version>
                     <executions>
                             <execution>
                                     <goals>
@@ -143,41 +159,41 @@
         <dependency>
             <groupId>jakarta.activation</groupId>
             <artifactId>jakarta.activation-api</artifactId>
-            <version>2.1.4</version>
+            <version>${jakarta.activation.version}</version>
         </dependency>
         <dependency>
             <groupId>dnsjava</groupId>
             <artifactId>dnsjava</artifactId>
-            <version>3.6.4</version>
+            <version>${dnsjava.version}</version>
             <!--<type>bundle</type>-->
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-pool2</artifactId>
-            <version>2.13.1</version>
+            <version>${commons-pool2.version}</version>
         </dependency>
         <dependency>
             <groupId>org.eclipse.angus</groupId>
             <artifactId>jakarta.mail</artifactId>
-            <version>2.0.2</version>
+            <version>${jakarta.mail.version}</version>
         </dependency>
         <dependency>
         	<groupId>org.slf4j</groupId>
         	<artifactId>slf4j-api</artifactId>
-        	<version>2.0.17</version>
+        	<version>${slf4j.version}</version>
         </dependency>
         
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.13.2</version>
+            <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
         
         <dependency>
           <groupId>org.jvnet.mock-javamail</groupId>
           <artifactId>mock-javamail</artifactId>
-          <version>1.7</version>
+          <version>${mock-javamail.version}</version>
           <scope>test</scope>
           <exclusions>
               <exclusion>
